@@ -1,0 +1,11 @@
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+
+# Variables de entorno locales (nunca subir secretos)
+.env
+.env.*
+!.env.example

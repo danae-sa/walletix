@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es-419">
+  <head>
+    <meta charset="utf-8" />
+    <title>Walletix</title>
+    <meta name="description" content="Walletix: app web de finanzas personales para registrar gastos, presupuestos y metas de ahorro" />
+    <meta name="theme-color" content="#715574" />
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Brand mark: white wallet on a plum square -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  </head>
+  <body>
+  <script>
+    // US37: saved theme before the app loads (see ThemeService)
+    try {
+      var theme = localStorage.getItem('walletix_theme');
+      if (theme === 'dark' || theme === 'auto') document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {}
+  </script>
+    <app-root></app-root>
+  </body>
+</html>

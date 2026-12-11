@@ -1,0 +1,104 @@
+<h2 mat-dialog-title>
+  {{ (isEdit ? 'form.edit' : 'form.new') | t }} · {{ data.config.titleKey | t }}
+</h2>
+
+<form [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <mat-dialog-content class="form-grid">
+    @for (field of fields; track field.key) {
+      @switch (field.type) {
+        @case ('select') {
+          <mat-form-field appearance="outline">
+            <mat-label>{{ field.label | t }}</mat-label>
+            <mat-select [formControlName]="field.key" [required]="!!field.required">
+              @for (option of optionsFor(field); track option.value) {
+                <mat-option [value]="option.value">
+                  @if (option.icon) {
+                    <mat-icon aria-hidden="true" [style.color]="option.color">{{ option.icon }}</mat-icon>
+                  }
+                  {{ field.translate ? (option.label | t) : option.label }}
+                </mat-option>
+              }
+            </mat-select>
+            <mat-error>{{ errorFor(field) }}</mat-error>
+          </mat-form-field>
+        }
+        @case ('icon') {
+          <!-- Gallery: the user picks an icon instead of typing an image URL -->
+          <mat-form-field appearance="outline">
+            <mat-label>{{ field.label | t }}</mat-label>
+            <mat-select [formControlName]="field.key" [required]="!!field.required" panelClass="icon-panel">
+              <mat-select-trigger>
+                @let selected = form.get(field.key)?.value;
+                <span class="icon-choice">
+                  <mat-icon aria-hidden="true" [style.color]="currentColor()">{{ selected }}</mat-icon>
+                  {{ 'icon.' + selected | t }}
+                </span>
+              </mat-select-trigger>
+              @for (icon of icons; track icon) {
+                <mat-option [value]="icon">
+                  <mat-icon aria-hidden="true">{{ icon }}</mat-icon>
+                  {{ 'icon.' + icon | t }}
+                </mat-option>
+              }
+            </mat-select>
+            <mat-error>{{ errorFor(field) }}</mat-error>
+          </mat-form-field>
+        }
+        @case ('checkbox') {
+          <mat-checkbox [formControlName]="field.key" class="full">{{ field.label | t }}</mat-checkbox>
+        }
+        @case ('color') {
+          <!-- Palette: the user clicks a color instead of typing a code like #22C55E -->
+          @let control = form.get(field.key)!;
+          <fieldset class="palette full">
+            <legend>{{ field.label | t }}{{ field.required ? ' *' : '' }}</legend>
+            <div class="swatches" role="radiogroup" [attr.aria-label]="field.label | t">
+              @for (color of paletteFor(control.value); track color.hex) {
+                @let chosen = isChosen(control.value, color.hex);
+                <button type="button" class="swatch-button" role="radio" [style.background]="color.hex"
+                        [class.chosen]="chosen" [attr.aria-checked]="chosen" [attr.aria-label]="color.name | t"
+                        (click)="control.setValue(color.hex); control.markAsTouched()">
+                  @if (chosen) {
+                    <mat-icon aria-hidden="true">check</mat-icon>
+                  }
+                </button>
+              }
+            </div>
+            @if (control.touched && control.invalid) {
+              <p class="palette-error" role="alert">{{ errorFor(field) }}</p>
+            }
+          </fieldset>
+        }
+        @default {
+          <mat-form-field appearance="outline">
+            <mat-label>{{ field.label | t }}</mat-label>
+            <input
+              matInput
+              [type]="field.type"
+              [formControlName]="field.key"
+              [required]="!!field.required"
+              [attr.min]="field.min ?? field.minDate?.() ?? null"
+              [attr.max]="field.max ?? field.maxDate?.() ?? null"
+              [attr.maxlength]="field.maxLength ?? null"
+              [attr.step]="field.type === 'number' ? 'any' : null"
+            />
+            <mat-error>{{ errorFor(field) }}</mat-error>
+          </mat-form-field>
+        }
+      }
+    }
+
+    @if (error()) {
+      <p class="api-error full" role="alert">{{ error() }}</p>
+    }
+  </mat-dialog-content>
+
+  @if (saving()) {
+    <mat-progress-bar mode="indeterminate" aria-label="Saving" />
+  }
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close>{{ 'form.cancel' | t }}</button>
+    <button mat-flat-button type="submit" [disabled]="saving()">{{ 'form.save' | t }}</button>
+  </mat-dialog-actions>
+</form>

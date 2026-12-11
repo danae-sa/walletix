@@ -1,0 +1,500 @@
+.hello {
+  margin: 0 0 20px;
+  font: var(--mat-sys-headline-small);
+}
+
+h2 {
+  margin: 0;
+  font: var(--mat-sys-title-medium);
+}
+
+/* Balance (hero) + 4 smaller figures: on wide screens side by side, on phones one under the other */
+.overview {
+  display: grid;
+  grid-template-columns: minmax(280px, 5fr) 7fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 28px;
+  border-radius: 20px;
+  /* Flat brand color: the main plum in light mode, its container in dark mode (see --wx-brand-gradient) */
+  background: var(--wx-brand-gradient);
+  color: var(--wx-on-brand);
+  box-shadow: none;
+}
+
+/* Label on the left, wallet icon in a small square on the right */
+.hero-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hero-head mat-icon {
+  order: 2;
+  box-sizing: content-box;
+  width: 22px;
+  height: 22px;
+  font-size: 22px;
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+
+.hero-label {
+  margin: 0;
+  font: var(--mat-sys-label-large);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.hero-value {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Month summary under a thin line, like the footer of a bank statement */
+.hero-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  font: var(--mat-sys-body-medium);
+  opacity: 0.95;
+}
+
+.hero-note mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.stat {
+  padding: 16px;
+}
+
+.stat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--mat-sys-primary-container);
+  color: var(--mat-sys-on-primary-container);
+}
+
+.stat-icon mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.stat.income .stat-icon {
+  background: var(--wx-success-bg);
+  color: var(--wx-on-success-bg);
+}
+
+.stat.expense .stat-icon {
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+}
+
+.stat.ant .stat-icon {
+  background: var(--wx-warning-bg);
+  color: var(--wx-on-warning-bg);
+}
+
+.stat.points .stat-icon {
+  background: var(--mat-sys-primary-container);
+  color: var(--mat-sys-on-primary-container);
+}
+
+.label {
+  margin: 10px 0 0;
+  font: var(--mat-sys-body-small);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.value {
+  margin: 2px 0 0;
+  font: var(--mat-sys-title-large);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .overview {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Phones: the 4 figures in 2 compact columns (before they were 5 tall cards one under another) */
+@media (max-width: 600px) {
+  .hero {
+    padding: 20px;
+  }
+  .kpis {
+    gap: 10px;
+  }
+  .stat {
+    padding: 12px;
+  }
+  .value {
+    font: var(--mat-sys-title-medium);
+    font-weight: 600;
+  }
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.goal {
+  margin: 12px 0;
+}
+
+.goal-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.muted {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.rate-grid {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+}
+
+.rate-grid li {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  border-radius: 12px;
+  background: light-dark(var(--mat-sys-surface-container), var(--mat-sys-surface-container-highest));
+}
+
+.code {
+  font-weight: 500;
+  color: var(--mat-sys-primary);
+}
+
+.stat-link {
+  display: inline-block;
+  margin-top: 6px;
+  font: var(--mat-sys-label-medium);
+}
+
+/* "Tip de 30 segundos" */
+.tip {
+  display: flex;
+  flex-direction: row; /* mat-card stacks its content in a column */
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.tip > mat-icon {
+  flex: none;
+  color: var(--wx-amber);
+}
+
+.tip p {
+  margin: 0 0 6px;
+}
+
+.tip-title {
+  font: var(--mat-sys-title-small);
+}
+
+.tip-text {
+  color: var(--mat-sys-on-surface-variant);
+  white-space: pre-line;
+}
+
+/* US08: views */
+.views {
+  display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  margin-bottom: 16px;
+}
+
+.chart-card {
+  margin-bottom: 16px;
+}
+
+.section-title {
+  margin: 0 0 12px;
+}
+
+.range {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.range mat-form-field {
+  width: 210px;
+  max-width: 100%;
+}
+
+.averages {
+  margin-top: 4px;
+}
+
+.api-error {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+}
+
+.key {
+  display: flex;
+  gap: 16px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+  font: var(--mat-sys-body-small);
+}
+
+.key li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.dot.income {
+  background: var(--wx-success);
+}
+
+.dot.expense {
+  background: var(--mat-sys-error);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-bottom: 16px;
+}
+
+.flows {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.flows th,
+.flows td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.flows .num {
+  text-align: right;
+}
+
+.negative,
+.bad {
+  color: var(--mat-sys-error);
+}
+
+.good {
+  color: var(--wx-success);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* US39 */
+.pdf mat-icon {
+  margin-right: 6px;
+}
+
+/* Latest expenses: icon of the category, description and date, amount on the right */
+.tx-list {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+}
+
+.tx {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+}
+
+.tx:last-child {
+  border-bottom: none;
+}
+
+.tx-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: light-dark(var(--mat-sys-surface-container), var(--mat-sys-surface-container-highest));
+}
+
+.tx-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tx-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.tx-amount {
+  flex: none;
+  font-weight: 600;
+}
+
+.goal mat-progress-bar {
+  --mat-progress-bar-track-height: 8px;
+  --mat-progress-bar-active-indicator-height: 8px;
+  border-radius: 8px;
+}
+
+/* First steps of a new user */
+.first-steps {
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+
+.fs-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fs-head p {
+  margin: 2px 0 10px;
+}
+
+.first-steps mat-progress-bar {
+  --mat-progress-bar-track-height: 6px;
+  --mat-progress-bar-active-indicator-height: 6px;
+  border-radius: 6px;
+}
+
+.fs-steps {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 10px;
+}
+
+.fs-steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 12px;
+}
+
+.fs-steps mat-icon {
+  flex: none;
+  color: var(--mat-sys-primary);
+}
+
+.fs-label {
+  flex: 1;
+}
+
+.fs-steps li.done .fs-label {
+  color: var(--mat-sys-on-surface-variant);
+  text-decoration: line-through;
+}
+
+.fs-state {
+  font: var(--mat-sys-label-medium);
+  color: var(--mat-sys-primary);
+}
+
+/* Placeholders while the user (name, balance, points) is loading */
+.hello-skeleton {
+  width: 220px;
+  height: 28px;
+}
+
+.hero-skeleton {
+  width: 70%;
+  height: 40px;
+  border-radius: 10px;
+  opacity: 0.35;
+}
+
+.value-skeleton {
+  width: 60px;
+  height: 22px;
+  margin-top: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+

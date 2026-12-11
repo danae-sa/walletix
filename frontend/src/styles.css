@@ -1,0 +1,232 @@
+/* Global styles */
+
+/* US37: Walletix colors that are not part of Angular Material, in light and dark versions.
+   light-dark() picks one according to the color-scheme of <html> (see material-theme.scss).
+   Text colors keep 4.5:1 on the page background; icon-only colors (amber, star, fire, gold) at least 3:1 (WCAG AA). */
+:root {
+  /* Muted ("dusty") versions so they sit well next to the pastel palette:
+     sage for income and success, sand/ochre for warnings, dusty red for expenses and errors. */
+  --wx-success: light-dark(#3f6b4e, #a8d5b5);
+  --wx-warning: light-dark(#8a5a1c, #e8c48a);
+  --wx-amber: light-dark(#b07a2a, #e2bc7a);
+  --wx-star: light-dark(#b07a2a, #e2bc7a);
+  --wx-fire: light-dark(#b5603f, #e8a385);
+  --wx-gold: light-dark(#9a7330, #e2c27e);
+  --wx-success-bg: light-dark(#dcebdf, #2b4334);
+  --wx-on-success-bg: light-dark(#24452f, #d3ebd9);
+  --wx-warning-bg: light-dark(#f3e4cc, #4a3a22);
+  --wx-on-warning-bg: light-dark(#5a3c12, #f3e4cc);
+
+  /* Material's error red is very bright; this one is a dusty red with the same contrast (> 4.5:1) */
+  --mat-sys-error: light-dark(#a2404a, #f2b4b8);
+  --mat-sys-on-error: light-dark(#ffffff, #4a1a20);
+  --mat-sys-error-container: light-dark(#f6dadc, #5c2a30);
+  --mat-sys-on-error-container: light-dark(#5c1f27, #f6dadc);
+
+  /* Depth: in light mode the page is a soft gray and the cards white; in dark mode the cards are a step lighter
+     than the page. Before, cards and page had the same color and everything looked flat. */
+  --wx-page-bg: light-dark(var(--mat-sys-surface-container-low), var(--mat-sys-surface));
+  --wx-card-bg: light-dark(var(--mat-sys-surface-container-lowest), var(--mat-sys-surface-container));
+  --wx-card-shadow: light-dark(0 1px 3px rgb(104 28 64 / 0.07), none);
+
+  /* Brand surface (balance card, logo, login panel): the main purple in light mode and its container
+     in dark mode, each with its "on" color for text (more than 4.5:1 in both modes). */
+  --wx-brand-gradient: light-dark(var(--mat-sys-primary), var(--mat-sys-primary-container));
+  --wx-on-brand: light-dark(var(--mat-sys-on-primary), var(--mat-sys-on-primary-container));
+
+  --mat-card-outlined-container-color: var(--wx-card-bg);
+  --mat-card-outlined-outline-color: var(--mat-sys-outline-variant);
+  --mat-card-outlined-container-shape: 16px;
+}
+
+body {
+  background-color: var(--wx-page-bg);
+}
+
+.mat-mdc-card-outlined {
+  box-shadow: var(--wx-card-shadow);
+}
+
+/* Amounts line up when they are one under another (tables, cards) */
+.mat-mdc-cell,
+.value,
+.amount {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Skeletons: gray blocks with a soft shine while the API answers (see shared/skeleton.ts) */
+.wx-skeleton {
+  display: block;
+  border-radius: 8px;
+  background: linear-gradient(
+    90deg,
+    var(--mat-sys-surface-container-high) 25%,
+    var(--mat-sys-surface-container-highest) 37%,
+    var(--mat-sys-surface-container-high) 63%
+  );
+  background-size: 400% 100%;
+  animation: wx-shine 1.4s ease infinite;
+}
+
+@keyframes wx-shine {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wx-skeleton {
+    animation: none;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: var(--mat-sys-primary);
+}
+
+/* Accessibility: "skip to content" link, visible only when it receives keyboard focus */
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -48px;
+  z-index: 1000;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: var(--mat-sys-primary);
+  color: var(--mat-sys-on-primary);
+  transition: top 0.15s;
+}
+.skip-link:focus {
+  top: 8px;
+}
+
+/* Visible focus for keyboard users */
+:focus-visible {
+  outline: 3px solid var(--mat-sys-tertiary);
+  outline-offset: 2px;
+}
+
+.app-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+  padding: 16px;
+  border-top: 1px solid var(--mat-sys-outline-variant);
+  color: var(--mat-sys-on-surface-variant);
+  font: var(--mat-sys-body-small);
+}
+
+button.danger {
+  background: var(--mat-sys-error) !important;
+  color: var(--mat-sys-on-error) !important;
+}
+/* A disabled red button must look disabled (e.g. "Delete my account" until the form is complete) */
+button.danger:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+/* Success snackbar (challenges: "Progress registered! +20 XP") */
+.snack-success {
+  --mat-snack-bar-container-color: var(--wx-success-bg);
+  --mat-snack-bar-supporting-text-color: var(--wx-on-success-bg);
+  --mat-snack-bar-button-color: var(--wx-on-success-bg);
+}
+
+/* Warning snackbar (US15 budget alert): amber so it is not confused with a success message */
+.snack-warning {
+  --mat-snack-bar-container-color: var(--wx-warning-bg);
+  --mat-snack-bar-supporting-text-color: var(--wx-on-warning-bg);
+  --mat-snack-bar-button-color: var(--wx-on-warning-bg);
+}
+
+/* Phones: each row of a .responsive-table becomes a card. The first column (description, name...) is the
+   title and the rest are "label: value" lines. Global because Material creates <thead>/<tbody> itself. */
+@media (max-width: 700px) {
+  .responsive-table,
+  .responsive-table tbody {
+    display: block;
+    width: 100%;
+    background: transparent;
+  }
+  .responsive-table thead {
+    display: none;
+  }
+  .responsive-table tr.mat-mdc-row {
+    display: block;
+    height: auto;
+    margin: 0 0 12px;
+    padding: 12px 16px;
+    border: 1px solid var(--mat-sys-outline-variant);
+    border-radius: 16px;
+    background: var(--wx-card-bg);
+    box-shadow: var(--wx-card-shadow);
+  }
+  .responsive-table td.mat-mdc-cell {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 2px 0;
+    border: none;
+    min-height: 30px;
+    text-align: right;
+  }
+  .responsive-table td.mat-mdc-cell[data-label]::before {
+    content: attr(data-label);
+    font: var(--mat-sys-body-small);
+    text-align: left;
+    color: var(--mat-sys-on-surface-variant);
+  }
+  /* Title of the card */
+  .responsive-table td.mat-mdc-cell:first-child {
+    justify-content: flex-start;
+    margin-bottom: 4px;
+    text-align: left;
+    font: var(--mat-sys-title-medium);
+  }
+  .responsive-table td.mat-mdc-cell:first-child::before {
+    display: none;
+  }
+  .responsive-table td.actions {
+    justify-content: flex-end;
+    margin-top: 4px;
+    border-top: 1px solid var(--mat-sys-outline-variant);
+    padding-top: 4px;
+  }
+  .responsive-table tr.mat-mdc-row:has(td.empty) {
+    border: none;
+    box-shadow: none;
+    background: transparent;
+  }
+}
+
+
+/* Card subtitles are secondary text: smaller and gray (with Inter they looked bigger than the title) */
+.mat-mdc-card-subtitle {
+  font: var(--mat-sys-body-small) !important;
+  color: var(--mat-sys-on-surface-variant) !important;
+}
+
+/* Brand mark, the same as the favicon: wallet on the brand gradient */
+.brand {
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+}
+.brand mat-icon {
+  box-sizing: content-box;
+  width: 22px;
+  height: 22px;
+  padding: 5px;
+  border-radius: 9px;
+  font-size: 22px;
+  background: var(--wx-brand-gradient);
+  color: var(--wx-on-brand);
+}

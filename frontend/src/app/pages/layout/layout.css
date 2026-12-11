@@ -1,0 +1,89 @@
+.container {
+  min-height: 100vh;
+}
+
+.sidenav {
+  width: 248px;
+  border-right: 1px solid var(--mat-sys-outline-variant);
+  background: var(--wx-card-bg);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 64px;
+  padding: 0 20px;
+  font: var(--mat-sys-title-large);
+  color: var(--mat-sys-primary);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--wx-card-bg);
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+  gap: 4px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+@media (max-width: 600px) {
+  .main {
+    padding: 16px;
+  }
+  .user-name {
+    display: none;
+  }
+}
+
+/* "Modo demo" label: tells the visitor the data is a sample */
+.demo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--mat-sys-tertiary-container);
+  color: var(--mat-sys-on-tertiary-container);
+  font: var(--mat-sys-label-large);
+}
+.demo-badge mat-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+}
+@media (max-width: 600px) {
+  .demo-badge {
+    margin-left: 0;
+    padding: 6px;
+  }
+  .demo-badge .demo-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

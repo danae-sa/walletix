@@ -1,0 +1,39 @@
+# Levanta PostgreSQL (con el script de base-de-datos) y la API en http://localhost:8080
+#   cp .env.example .env   (y completa JWT_SECRET)
+#   docker compose up --build
+# El frontend se corre aparte con: cd frontend && npm install && npm start
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: walletix
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./base-de-datos/walletix.sql:/docker-entrypoint-initdb.d/01-walletix.sql:ro
+      - datos:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d walletix"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/walletix
+      DB_USERNAME: postgres
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      JWT_SECRET: ${JWT_SECRET:?Define JWT_SECRET en el archivo .env}
+      CORS_ALLOWED_ORIGINS: http://localhost:4200
+      BREVO_API_KEY: ${BREVO_API_KEY:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+    ports:
+      - "8080:8080"
+
+volumes:
+  datos:
